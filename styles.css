@@ -1,0 +1,91 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --fg: #1f2937;
+  --muted: #6b7280;
+  --primary: #22c55e;
+  --primary-700: #16a34a;
+  --border: #e5e7eb;
+  --shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.popup { background: linear-gradient(180deg, #f9fbff, #f5f7fb); }
+
+.header {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #ffffff, #f6f8fb);
+}
+.brand-row { display: flex; align-items: center; gap: 10px; }
+.title { margin: 0; font-size: 16px; letter-spacing: 0.2px; }
+.subtitle { margin: 8px 0; font-size: 15px; }
+.content { padding: 12px; }
+
+.card {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden; /* clip focus ring of inputs */
+}
+.popup-card { margin: 12px; }
+
+.brand {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: radial-gradient(100% 100% at 30% 20%, #7ae2b4 0%, #10b981 45%, #059669 100%);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(16,185,129,0.35);
+}
+
+.label { min-width: 84px; }
+.input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--fg);
+  background: #fff;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  min-width: 0; /* allow shrink inside flex row */
+}
+.input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56,189,248,0.25);
+}
+
+.button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #ffffff, #f3f4f6);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--fg);
+  transition: transform .06s ease, filter .15s ease, background .15s ease, border-color .15s ease;
+}
+.button:hover { filter: brightness(1.03); }
+.button:active { transform: translateY(1px); }
+.button.primary {
+  background: linear-gradient(180deg, #34d399, #10b981);
+  border-color: #10b981;
+  color: #ffffff;
+}
+.button.primary:hover { filter: saturate(1.03) brightness(1.03); }
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.status { margin-top: 10px; font-weight: 600; }
+.muted { color: var(--muted); }
+
+/* Shared small layout helpers */
+.row { display: flex; gap: 8px; align-items: center; }

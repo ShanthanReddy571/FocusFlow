@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow Options</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .grid { display: grid; gap: 12px; max-width: 720px; }
+    textarea { width: 100%; min-height: 160px; }
+  </style>
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1 class="title">FocusFlow Options</h1>
+  </header>
+  <main class="content grid">
+    <section>
+      <h2 class="subtitle">Blocking Mode</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <label for="mode" class="label">Mode:</label>
+        <select id="mode" class="input">
+          <option value="block">Blocklist (block these)</option>
+          <option value="whitelist">Whitelist (only allow these)</option>
+        </select>
+      </div>
+      <h2 class="subtitle">Sites</h2>
+      <p class="muted">One host per line. Example: <code>youtube.com</code></p>
+      <textarea id="blocklist" aria-label="Blocklist"></textarea>
+      <div>
+        <button id="saveBtn" class="button primary">Save Blocklist</button>
+        <span id="saveStatus" class="muted" role="status" aria-live="polite"></span>
+      </div>
+      <p class="muted">Changes apply to the next session.</p>
+    </section>
+
+    <section>
+      <h2 class="subtitle">Stats</h2>
+      <p><strong>Sessions:</strong> <span id="sessions">0</span></p>
+      <p><strong>Focused minutes:</strong> <span id="minutes">0</span></p>
+    </section>
+
+    <section>
+      <h2 class="subtitle">Defaults</h2>
+      <div class="row">
+        <label for="focusDefault" class="label">Focus min</label>
+        <input id="focusDefault" type="number" min="1" class="input" />
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <label for="shortBreak" class="label">Short break</label>
+        <input id="shortBreak" type="number" min="1" class="input" />
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <label for="longBreak" class="label">Long break</label>
+        <input id="longBreak" type="number" min="1" class="input" />
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <label for="cyclesLong" class="label">Cycles to long</label>
+        <input id="cyclesLong" type="number" min="1" class="input" />
+      </div>
+      <div class="row" style="margin-top:6px; align-items:center;">
+        <input id="autoBreak" type="checkbox" />
+        <label for="autoBreak">Auto-start break after focus</label>
+      </div>
+      <div style="margin-top:8px;">
+        <button id="saveSettings" class="button primary">Save Defaults</button>
+        <span id="saveSettingsStatus" class="muted" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
