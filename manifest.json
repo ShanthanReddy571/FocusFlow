@@ -23,7 +23,8 @@
     "contextMenus"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "https://*/*",
+    "http://*/*"
   ],
   "optional_permissions": [
     "notifications"
